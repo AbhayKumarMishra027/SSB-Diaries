@@ -1,0 +1,91 @@
+@theme {
+  --color-surface: #ede5d7;
+  --color-ink: #302f29;
+  --color-accent: #8b7653;
+  --color-support: #656c52;
+  --color-border: #b8aa95;
+  --breakpoint-sm: 40rem;
+  --breakpoint-lg: 64rem;
+}
+
+:root {
+  --surface-page: var(--color-surface);
+  --surface-raised: #f7f0e4;
+  --surface-inverse: #24251f;
+  --text-primary: var(--color-ink);
+  --text-secondary: #514b40;
+  --text-inverse: #fff8eb;
+  --text-inverse-muted: #eadbc4;
+  --border-subtle: var(--color-border);
+  --border-strong: #7a6e5b;
+  --accent: #6b5435;
+  --accent-hover: #564229;
+  --focus-ring: #60482d;
+  --focus-ring-inverse: #f4d7a6;
+  --feedback-success: #3c5939;
+  --feedback-error: #843930;
+  --service-army: #52634a;
+  --service-air-force: #527b96;
+  --service-navy: #193a59;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --gutter: clamp(1.25rem, 5.6vw, 6.5rem);
+  --type-caption: 0.75rem;
+  --type-body: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  --type-section: clamp(2rem, 5vw, 4rem);
+  --type-display: clamp(3.25rem, 8vw, 8.5rem);
+  --elevation-raised: 0 0.65rem 2rem rgb(48 47 41 / 14%);
+  --motion-fast: 160ms;
+  --motion-standard: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+[data-surface="inverse"] {
+  --focus-ring: var(--focus-ring-inverse);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-standard: 0ms;
+  }
+}
+
+.ssb-action-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard);
+}
+
+.ssb-action-link:hover {
+  background: var(--accent-hover);
+  color: var(--text-inverse);
+}
+
+[data-surface="inverse"] .ssb-action-link {
+  border-color: var(--text-inverse-muted);
+  color: var(--text-inverse);
+}
+
+[data-surface="inverse"] .ssb-action-link:hover {
+  background: var(--text-inverse);
+  color: var(--surface-inverse);
+}
