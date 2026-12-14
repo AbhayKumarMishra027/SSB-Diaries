@@ -6,13 +6,22 @@ SSB Diaries uses a pnpm workspace and Turborepo. Next.js renders the frontend. N
 | ------------------- | ------------------------------------------------------------------------ |
 | `apps/web`          | Next.js App Router, Tailwind, metadata, and a temporary landing page     |
 | `apps/api`          | NestJS API under `/api`, with a health module and HTTP integration tests |
-| `packages/ui`       | Shared React primitives, initially a semantic page heading               |
+| `packages/ui`       | Shared React primitives and semantic design tokens                       |
 | `packages/types`    | Shared TypeScript contracts, initially the health response               |
 | `packages/config`   | Shared strict TypeScript and ESLint settings                             |
 | `docs`              | Product and architecture decisions                                       |
 | `.github/workflows` | CI for frozen installation, formatting, lint, types, tests, and builds   |
 
 Workspace imports use the `@ssb-diaries` namespace. The API uses the shared health contract at compile time. Next.js transpiles the shared UI source. The API uses Nest's standard HTTP error responses and validates startup configuration.
+
+## Folder conventions
+
+- `apps/web/app/` contains Next.js routes, layouts, loading states, and error boundaries. Route modules pass configuration into components owned by the feature.
+- `apps/web/features/` owns feature-specific presentation, state, interactions, utilities, and tests. Use `components/`, `hooks/`, `lib/`, and `config/` when those concerns are shared across features. `styles/` owns application-wide CSS. Organise static assets by category under `public/` when assets are introduced.
+- `apps/web/three/` owns shared rendering infrastructure, including WebGL availability and failure handling. Scene composition, terrain, materials, lighting, and camera behaviour belong to the feature that uses them. Keep asset loaders and quality controllers shared only when more than one feature needs them.
+- `apps/api/src/modules/` groups NestJS domains. Controllers handle HTTP, services own business logic, and repositories own persistence. Introduce `common/` for shared Nest primitives and separate infrastructure from domain code as it is added.
+- Use kebab-case filenames, PascalCase React components and Nest classes, and camelCase functions. Use `@/` for cross-directory web imports and explicit local imports within a feature. Applications can depend on shared packages. Shared packages cannot depend on either application.
+- Co-locate focused tests with their owning code where practical. Keep the compiled API HTTP smoke test under `apps/api/test/` because it exercises the application prefix, CORS, and routing together.
 
 ## Product direction
 
@@ -26,4 +35,4 @@ The platform follows an aspirant's journey from discovering entries and academie
 - Defence information owns verified entries and eligibility guidance. Academy exploration owns interactive academy content.
 - Preparation owns practice, mock SSB sessions, progress, and achievements. Mentorship and institutional access can evolve as separate modules.
 
-The approved contemporary heritage palette lives in the web stylesheet. Typography, the design system, and the cinematic interactive 3D experiences are deferred to later implementations.
+The shared UI package owns the contemporary heritage palette and semantic tokens. See the [design foundation](design-foundation.md) for approved uses.
