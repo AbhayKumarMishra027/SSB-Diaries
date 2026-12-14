@@ -10,21 +10,30 @@
     "start": "node next-cli.mjs start"
   },
   "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "5.3.1",
+    "@fontsource-variable/fraunces": "5.3.2",
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/manrope": "5.3.2",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
     "@ssb-diaries/ui": "workspace:*",
+    "gsap": "3.15.1",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@ssb-diaries/config": "workspace:*",
-    "eslint": "9.39.5",
-    "typescript": "5.9.3",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "24",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "eslint": "9.39.5",
     "eslint-config-next": "16.5.1",
     "postcss": "8.5.35",
-    "tailwindcss": "4.3.5"
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
   }
 }
