@@ -4,9 +4,10 @@
   "type": "module",
   "scripts": {
     "lint": "eslint .",
-    "type-check": "tsc --noEmit",
-    "dev": "nest start --watch",
-    "build": "tsc -p tsconfig.build.json",
+    "type-check": "prisma generate && tsc --noEmit",
+    "dev": "prisma generate && nest start --watch",
+    "build": "prisma generate && tsc -p tsconfig.build.json",
+    "prisma:validate": "prisma validate",
     "start": "node --enable-source-maps dist/main.js",
     "test": "vitest run"
   },
@@ -14,16 +15,20 @@
     "@nestjs/common": "12.6.3",
     "@nestjs/core": "12.6.3",
     "@nestjs/platform-express": "12.6.3",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "pg": "8.23.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
   },
   "devDependencies": {
-    "@ssb-diaries/config": "workspace:*",
-    "eslint": "9.39.5",
-    "typescript": "5.9.3",
     "@nestjs/cli": "12.0.15",
+    "@ssb-diaries/config": "workspace:*",
     "@ssb-diaries/types": "workspace:*",
     "@types/node": "24",
+    "eslint": "9.39.5",
+    "prisma": "7.10.1",
+    "typescript": "5.9.3",
     "vite": "8.4.3",
     "vitest": "5.1.2"
   }

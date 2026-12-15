@@ -9,4 +9,5 @@ coverage/
 .env*
 !.env.example
 /.neon
+/apps/api/src/generated/prisma/
 /apps/web/next-env.d.ts
