@@ -140,6 +140,11 @@
   );
 }
 
+.view img {
+  object-fit: cover;
+  object-position: 62% center;
+}
+
 .footer {
   display: flex;
   flex-wrap: wrap;

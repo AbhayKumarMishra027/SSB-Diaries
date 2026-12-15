@@ -1,4 +1,5 @@
 import { ActionLink, PageHeading } from "@ssb-diaries/ui";
+import { SceneView } from "./environment/scene-view";
 import styles from "./landing.module.css";
 
 export function CinematicLanding() {
@@ -12,7 +13,7 @@ export function CinematicLanding() {
           <a href="#beginning">Explore</a>
         </nav>
       </header>
-      <div className={styles.opening}>
+      <div className={styles.opening} data-opening>
         <div className={styles.openingBody}>
           <section
             id="beginning"
@@ -35,7 +36,7 @@ export function CinematicLanding() {
             </ActionLink>
           </section>
         </div>
-        <div className={styles.view} aria-hidden="true" />
+        <SceneView className={styles.view} />
       </div>
       <footer id="independent" className={styles.footer}>
         <span className={styles.wordmark}>
