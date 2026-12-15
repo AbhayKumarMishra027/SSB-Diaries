@@ -7,12 +7,12 @@ SSB Diaries uses a pnpm workspace and Turborepo. Next.js renders the frontend. N
 | `apps/web`          | Next.js App Router, Tailwind, metadata, and a temporary landing page     |
 | `apps/api`          | NestJS API under `/api`, with a health module and HTTP integration tests |
 | `packages/ui`       | Shared React primitives and semantic design tokens                       |
-| `packages/types`    | Shared TypeScript contracts, initially the health response               |
+| `packages/types`    | Shared TypeScript contracts for health and public academy responses      |
 | `packages/config`   | Shared strict TypeScript and ESLint settings                             |
 | `docs`              | Product and architecture decisions                                       |
 | `.github/workflows` | CI for frozen installation, formatting, lint, types, tests, and builds   |
 
-Workspace imports use the `@ssb-diaries` namespace. The API uses the shared health contract at compile time. Next.js transpiles the shared UI source. The API uses Nest's standard HTTP error responses and validates startup configuration.
+Workspace imports use the `@ssb-diaries` namespace. The API uses shared transport contracts at compile time. Next.js transpiles the shared UI source. The API uses Nest's standard HTTP error responses and validates startup configuration.
 
 ## API database configuration
 
@@ -45,6 +45,8 @@ Pin the repository's ignored Neon CLI context with `neon checkout development --
 `Academy` owns many `AcademyMedia` and `AcademySource` records. PostgreSQL generates UUID primary keys, and both child tables require an academy foreign key. The foreign keys restrict deletion while child records exist. Prisma uses camelCase and maps PostgreSQL identifiers to snake_case.
 
 Academies default to unpublished, use unique slugs, and support multiple branches through a required array of `ARMY`, `NAVY`, and `AIR_FORCE` values. The GIN index supports branch-membership queries. The publication and display-order index includes the ID for stable ordering. Media records store asset references and attribution metadata. Source records store provenance and a required text array of supported field names. Child indexes support lookup by academy and ordered media retrieval. Verification and audit timestamps use timezone-aware PostgreSQL columns with millisecond precision.
+
+The [public academy API](academy-api.md) exposes published academy summaries and details. The academy module owns its controller, input validation, service, and read repository.
 
 ### Academy migrations
 
