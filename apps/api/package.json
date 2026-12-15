@@ -4,10 +4,11 @@
   "type": "module",
   "scripts": {
     "lint": "eslint .",
-    "type-check": "prisma generate && tsc --noEmit",
+    "type-check": "prisma generate && tsc --noEmit && tsc -p tsconfig.seed.json --noEmit",
     "dev": "prisma generate && nest start --watch",
     "build": "prisma generate && tsc -p tsconfig.build.json",
     "prisma:validate": "prisma validate",
+    "seed:academies": "prisma generate && tsc -p tsconfig.seed.json && prisma db seed",
     "start": "node --enable-source-maps dist/main.js",
     "test": "vitest run"
   },

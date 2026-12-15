@@ -9,6 +9,9 @@ const directUrl = process.env.DIRECT_URL;
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
+  migrations: {
+    seed: "node dist/seed/prisma/seed.js",
+  },
   ...(directUrl && {
     datasource: { url: parseDatabaseUrl(directUrl, "DIRECT_URL") },
   }),
