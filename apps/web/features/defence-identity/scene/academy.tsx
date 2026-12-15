@@ -1,6 +1,12 @@
 import { useMemo } from "react";
 import { Shape } from "three";
-import { Block, Cypress, Ground, stonework } from "./scene-elements";
+import {
+  Block,
+  Cypress,
+  Ground,
+  PavedGround,
+  Sandstone,
+} from "./scene-elements";
 import { Cadets } from "./cadets";
 import { Flypast } from "./airfield";
 
@@ -47,11 +53,7 @@ function Gateway() {
             { depth: 3.75, bevelEnabled: false, curveSegments: 20 },
           ]}
         />
-        <meshStandardMaterial
-          color="#ae7860"
-          roughness={0.93}
-          onBeforeCompile={stonework}
-        />
+        <Sandstone color="#b98b73" />
       </mesh>
       {voussoirs.map(({ angle, x, y }) => (
         <mesh
@@ -178,11 +180,7 @@ function Arcade() {
                     { depth: 1.35, bevelEnabled: false, curveSegments: 12 },
                   ]}
                 />
-                <meshStandardMaterial
-                  color={stone}
-                  roughness={0.94}
-                  onBeforeCompile={stonework}
-                />
+                <Sandstone color={stone} />
               </mesh>
               <Block
                 at={[0, 2.72, -1.12]}
@@ -243,7 +241,7 @@ export function Academy() {
   return (
     <>
       <Ground color="#7f7657" />
-      <Block at={[6, 0.025, -5]} size={[62, 0.05, 69]} color="#a18a69" />
+      <PavedGround at={[6, 0.025, -5]} size={[62, 0.05, 69]} color="#a18a69" />
       <Block at={[6, 0.058, -1]} size={[8.7, 0.06, 67]} color="#baab90" stone />
       {[-1, 1].flatMap((direction) =>
         Array.from({ length: 7 }, (_, i) => (
@@ -267,7 +265,7 @@ export function Academy() {
       <Flagstaff x={-5.8} color="#9e8055" />
       <Flagstaff x={21.8} color="#5f715b" />
       <Cadets />
-      <Flypast at={[15, 22, -55]} scale={0.71} />
+      <Flypast at={[12, 27, -57]} scale={0.54} />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Shape } from "three";
-import { Block, Ground } from "./scene-elements";
+import { Block, Ground, PavedGround } from "./scene-elements";
 
 type Vector = [number, number, number];
 
@@ -102,7 +102,7 @@ function Hangar() {
   }, []);
 
   return (
-    <group position={[21, 0, -26]} rotation-y={-0.2}>
+    <group position={[19, 0, -29]} rotation-y={-0.27}>
       <mesh castShadow receiveShadow>
         <extrudeGeometry
           args={[
@@ -134,8 +134,8 @@ export function Airfield() {
   return (
     <>
       <Ground color="#6d7264" />
-      <Block at={[1, 0.04, -41]} size={[16, 0.08, 157]} color="#656c6e" />
-      <Block at={[17, 0.035, -5]} size={[34, 0.07, 36]} color="#777c7b" />
+      <PavedGround at={[1, 0.04, -41]} size={[16, 0.08, 157]} color="#656c6e" />
+      <PavedGround at={[17, 0.035, -5]} size={[34, 0.07, 36]} color="#777c7b" />
       {[-1, 1].map((side) => (
         <Block
           key={side}
@@ -153,7 +153,7 @@ export function Airfield() {
         />
       ))}
       <Hangar />
-      <group position={[13.3, 0, -2.5]} rotation-y={0.58}>
+      <group position={[9.4, 0, -8.0]} rotation-y={0.72}>
         <Trainer at={[0, 1.04, 0]} scale={1.23} />
         {[-1, 1].map((side) => (
           <Block
@@ -165,7 +165,7 @@ export function Airfield() {
         ))}
         <Block at={[0, 0.25, 1.48]} size={[0.22, 0.48, 0.31]} color="#343a3c" />
       </group>
-      <Flypast at={[11, 17, -53]} scale={1.05} />
+      <Flypast at={[9, 21, -56]} scale={0.87} />
     </>
   );
 }

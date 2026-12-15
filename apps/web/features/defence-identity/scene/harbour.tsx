@@ -13,9 +13,9 @@ void main(){
   vec3 ray=normalize(cameraPosition-waterPoint);
   float fog=smoothstep(31.0,190.0,length(cameraPosition-waterPoint));
   float wind=sin(p.x*0.26+p.y*0.13)+sin(p.x*0.08-p.y*0.2);
-  float wave=(sin(p.y*2.3+wind*1.2)*0.48+sin(p.y*3.87+p.x*0.73)*0.21+sin(p.y*1.37-p.x*0.68)*0.25)*(1.0-smoothstep(0.34,1.8,length(fwidth(p))));
+  float wave=(sin(p.y*2.05+wind*2.3)*0.41+sin(p.y*3.87+p.x*0.73+wind)*0.20+sin(p.y*1.37-p.x*0.68)*0.33)*(1.0-smoothstep(0.30,1.7,length(fwidth(p))));
   vec3 c=mix(vec3(0.16,0.33,0.41),vec3(0.65,0.69,0.66),fog);
-  c+=wave*0.095+exp(-abs(ray.x+0.21)*6.0)*(0.065+wave*0.13);
+  c+=wave*0.067+exp(-abs(ray.x+0.21)*6.0)*(0.065+wave*0.11);
   gl_FragColor=vec4(c,1.0);
 }
 `;
@@ -35,7 +35,7 @@ function TrainingVessel() {
   }, []);
 
   return (
-    <group position={[12.3, 0.06, -8.5]} rotation-y={-0.43} scale={1.14}>
+    <group position={[9.1, 0.06, -11.8]} rotation-y={-0.92} scale={1.08}>
       <mesh rotation-x={-Math.PI / 2} castShadow receiveShadow>
         <extrudeGeometry
           args={[

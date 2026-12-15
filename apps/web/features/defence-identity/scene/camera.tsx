@@ -56,7 +56,7 @@ export function DefenceCamera({ stage, service, active, reduced }: Props) {
       if (!element) return;
       const bounds = element.getBoundingClientRect();
       target.current.scroll = MathUtils.clamp(
-        -bounds.top / bounds.height,
+        window.scrollY / Math.min(bounds.height, 430),
         0,
         1,
       );

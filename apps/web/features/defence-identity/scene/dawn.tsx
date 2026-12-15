@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { BackSide, Color, Shape } from "three";
+import { BackSide, Color, Shape, SplineCurve, Vector2 } from "three";
 import type { ServiceView } from "../views";
 
 const skyVertex = `
@@ -72,7 +72,14 @@ function Hills({ coast }: { coast: boolean }) {
   const profile = useMemo(() => {
     const shape = new Shape();
     shape.moveTo(-120, -10);
-    for (const [x, y] of foothills) shape.lineTo(x, y);
+    const spline = new SplineCurve(
+      foothills.map(([x, y]) => new Vector2(x, y)),
+    );
+    for (const [index, point] of spline.getPoints(180).entries()) {
+      const roughness =
+        Math.sin(point.x * 0.62) * 0.52 + Math.sin(index * 1.07) * 0.25;
+      shape.lineTo(point.x, point.y + roughness);
+    }
     shape.lineTo(130, -10);
     shape.closePath();
     return shape;

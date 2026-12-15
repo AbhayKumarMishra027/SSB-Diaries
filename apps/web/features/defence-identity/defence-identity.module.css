@@ -315,13 +315,10 @@
   }
 
   .caption {
-    position: static;
-    padding: 0 var(--gutter) 1.25rem;
-    text-align: left;
-  }
-
-  .caption span {
-    font-size: 1.5rem;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .serviceStrip {

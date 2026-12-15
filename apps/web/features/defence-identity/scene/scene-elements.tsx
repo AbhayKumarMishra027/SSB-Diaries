@@ -1,3 +1,5 @@
+import { useTexture } from "@react-three/drei/core/Texture";
+import { useCallback } from "react";
 import type { MeshStandardMaterial } from "three";
 
 type Vector = [number, number, number];
@@ -55,6 +57,97 @@ export const stonework: MeshStandardMaterial["onBeforeCompile"] = (shader) => {
     );
 };
 
+export function Sandstone({ color }: { color: string }) {
+  const albedo = useTexture("/images/defence-identity/red-sandstone.webp");
+  const projectStone = useCallback<MeshStandardMaterial["onBeforeCompile"]>(
+    (shader) => {
+      shader.uniforms.wallAlbedo = { value: albedo };
+      shader.vertexShader = shader.vertexShader
+        .replace(
+          "#include <common>",
+          "#include <common>\nvarying vec3 wallPoint;",
+        )
+        .replace(
+          "#include <begin_vertex>",
+          "#include <begin_vertex>\nwallPoint=(modelMatrix*vec4(position,1.0)).xyz;",
+        );
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          "#include <common>",
+          "#include <common>\nuniform sampler2D wallAlbedo;\nvarying vec3 wallPoint;",
+        )
+        .replace(
+          "#include <color_fragment>",
+          `#include <color_fragment>
+        vec3 p=wallPoint;
+        vec2 facing=vec2(p.x+p.z*0.78,p.y)*0.48;
+        vec3 sampleColor=texture2D(wallAlbedo,fract(facing)).rgb;
+        float tone=dot(sampleColor,vec3(0.2126,0.7152,0.0722));
+        float windWear=sin(p.x*0.37+p.z*0.1)*sin(p.y*0.85+p.z);
+        diffuseColor.rgb*=0.61+tone*0.72+windWear*0.055;
+      `,
+        );
+    },
+    [albedo],
+  );
+
+  return (
+    <meshStandardMaterial
+      color={color}
+      roughness={0.93}
+      onBeforeCompile={projectStone}
+    />
+  );
+}
+
+const groundWeathering: MeshStandardMaterial["onBeforeCompile"] = (shader) => {
+  shader.vertexShader = shader.vertexShader
+    .replace(
+      "#include <common>",
+      "#include <common>\nvarying vec2 groundPoint;",
+    )
+    .replace(
+      "#include <begin_vertex>",
+      "#include <begin_vertex>\ngroundPoint=(modelMatrix*vec4(position,1.0)).xz;",
+    );
+  shader.fragmentShader = shader.fragmentShader
+    .replace(
+      "#include <common>",
+      "#include <common>\nvarying vec2 groundPoint;",
+    )
+    .replace(
+      "#include <color_fragment>",
+      `#include <color_fragment>
+      vec2 p=groundPoint;
+      float wash=sin(p.x*0.65+sin(p.y*0.23))*sin(p.y*0.63-p.x*0.29);
+      float grit=fract(sin(dot(floor(p*16.0),vec2(19.9,47.31)))*41931.3);
+      float detail=1.0-smoothstep(0.08,0.24,length(fwidth(p)));
+      diffuseColor.rgb *= 0.98 + wash*0.08 + (grit-0.5)*0.19*detail;
+    `,
+    );
+};
+
+export function PavedGround({
+  at,
+  size,
+  color,
+}: {
+  at: Vector;
+  size: Vector;
+  color: string;
+}) {
+  return (
+    <mesh position={at} receiveShadow>
+      <boxGeometry args={size} />
+      <meshStandardMaterial
+        color={color}
+        roughness={0.94}
+        onBeforeCompile={groundWeathering}
+      />
+    </mesh>
+  );
+}
+
 export function Ground({
   color,
   roughness = 1,
@@ -65,7 +158,11 @@ export function Ground({
   return (
     <mesh rotation-x={-Math.PI / 2} receiveShadow>
       <planeGeometry args={[420, 390]} />
-      <meshStandardMaterial color={color} roughness={roughness} />
+      <meshStandardMaterial
+        color={color}
+        roughness={roughness}
+        onBeforeCompile={groundWeathering}
+      />
     </mesh>
   );
 }
