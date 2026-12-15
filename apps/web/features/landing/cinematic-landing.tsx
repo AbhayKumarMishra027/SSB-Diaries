@@ -27,6 +27,7 @@ export function CinematicLanding() {
             id="beginning"
             className={styles.hero}
             aria-labelledby="hero-title"
+            tabIndex={-1}
           >
             <p className={styles.chapter}>
               01 <span>The Beginning</span>

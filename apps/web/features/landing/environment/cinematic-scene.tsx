@@ -27,6 +27,7 @@ function FrameStatus({ onContextLost }: Pick<SceneProps, "onContextLost">) {
       canvas.removeEventListener("webglcontextlost", onContextLost);
       if (firstDraw.current !== undefined)
         cancelAnimationFrame(firstDraw.current);
+      firstDraw.current = undefined;
     };
   }, [canvas, onContextLost]);
 

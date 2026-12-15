@@ -104,6 +104,7 @@ const faces = ridgelines.flatMap(({ shoulder, crest }) =>
     const [left, near, height] = crest[index];
     const dx = x - left;
     const dz = z - near;
+    const radius = shoulder * 2.2;
     return {
       left,
       near,
@@ -111,8 +112,9 @@ const faces = ridgelines.flatMap(({ shoulder, crest }) =>
       delta: y - height,
       dx,
       dz,
-      length: dx * dx + dz * dz,
-      shoulder,
+      inverseLengthSquared: 1 / (dx * dx + dz * dz),
+      radius,
+      radiusSquared: radius * radius,
     };
   }),
 );
@@ -121,18 +123,23 @@ export function terrainHeight(x: number, z: number) {
   const warpX = x + (valueNoise(x * 0.056, z * 0.035) - 0.5) * 12;
   const warpZ = z + (valueNoise(x * 0.042 + 19, z * 0.061) - 0.5) * 11;
   let relief = 0;
-  for (const { left, near, height, delta, dx, dz, length, shoulder } of faces) {
+  for (const face of faces) {
+    const localX = warpX - face.left;
+    const localZ = warpZ - face.near;
     const along = MathUtils.clamp(
-      ((warpX - left) * dx + (warpZ - near) * dz) / length,
+      (localX * face.dx + localZ * face.dz) * face.inverseLengthSquared,
       0,
       1,
     );
-    const across = Math.hypot(
-      warpX - left - along * dx,
-      warpZ - near - along * dz,
+    const offsetX = localX - along * face.dx;
+    const offsetZ = localZ - along * face.dz;
+    const distanceSquared = offsetX * offsetX + offsetZ * offsetZ;
+    if (distanceSquared >= face.radiusSquared) continue;
+    const slope = 1 - Math.sqrt(distanceSquared) / face.radius;
+    relief = Math.max(
+      relief,
+      (face.height + face.delta * along) * slope ** 2.1,
     );
-    const slope = Math.max(0, 1 - across / (shoulder * 2.2));
-    relief = Math.max(relief, (height + delta * along) * slope ** 2.1);
   }
 
   const gullies = valueNoise((x + z * 0.47) * 0.62, z * 0.17);

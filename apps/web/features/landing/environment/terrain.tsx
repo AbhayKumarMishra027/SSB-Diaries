@@ -73,6 +73,27 @@ function Lookout() {
   const z = 13;
   return (
     <group position={[x, terrainHeight(x, z), z]} rotation-y={-0.42}>
+      <mesh
+        position={[0.25, 0.015, 0.03]}
+        rotation-x={-Math.PI / 2}
+        scale={[0.9, 0.44, 1]}
+      >
+        <planeGeometry args={[1, 1]} />
+        <shaderMaterial
+          transparent
+          depthWrite={false}
+          vertexShader={`varying vec2 p; void main(){ p=uv*2.0-1.0; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`}
+          fragmentShader={`varying vec2 p; void main(){ gl_FragColor=vec4(0.13,0.12,0.08,(1.0-smoothstep(0.16,1.0,length(p)))*0.39); }`}
+        />
+      </mesh>
+      <mesh position={[-0.25, 1.02, 0.015]} rotation-z={-0.18}>
+        <capsuleGeometry args={[0.078, 0.38, 3, 6]} />
+        <meshStandardMaterial color="#585846" />
+      </mesh>
+      <mesh position={[0.25, 1.02, 0.015]} rotation-z={0.18}>
+        <capsuleGeometry args={[0.078, 0.38, 3, 6]} />
+        <meshStandardMaterial color="#585846" />
+      </mesh>
       <mesh position={[-0.17, 0.42, 0]}>
         <capsuleGeometry args={[0.1, 0.63, 3, 6]} />
         <meshStandardMaterial color="#35382f" />

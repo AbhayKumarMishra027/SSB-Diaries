@@ -14,8 +14,10 @@ void main() {
   float distanceToEye = length(toEye);
   float haze = smoothstep(35.0, 440.0, distanceToEye);
   float texel = length(fwidth(waves));
-  float chop = (sin(waves.y * 1.22 + sin(waves.x * 0.31)) * 0.6 +
-    sin(waves.y * 2.58 - waves.x * 0.66) * 0.24) * (1.0 - smoothstep(0.8, 4.0, texel));
+  float crosswind = sin(waves.x * 0.19 + waves.y * 0.09) + sin(waves.x * 0.13 - waves.y * 0.17);
+  float chop = (sin(waves.y * 1.22 + crosswind * 1.4) * 0.36 +
+    sin(waves.y * 2.58 - waves.x * 0.66 + crosswind) * 0.22 +
+    sin(waves.y * 0.89 + waves.x * 0.45) * 0.27) * (1.0 - smoothstep(0.43, 3.1, texel));
   vec3 reflection = vec3(0.84, 0.74, 0.60);
   vec3 water = mix(vec3(0.25,0.44,0.48),reflection,haze * 0.92);
   float sunPath = exp(-abs(normalize(toEye).x + 0.18) * 7.0);

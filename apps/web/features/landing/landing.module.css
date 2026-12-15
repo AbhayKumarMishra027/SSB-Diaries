@@ -171,9 +171,23 @@
   );
 }
 
+.view [data-scene-poster] {
+  position: absolute;
+  inset: 0;
+}
+
 .view img {
   object-fit: cover;
   object-position: 62% center;
+}
+
+.view canvas {
+  opacity: 0;
+  transition: opacity var(--motion-standard) var(--ease-standard);
+}
+
+.view canvas[data-drawn="true"] {
+  opacity: 1;
 }
 
 .footer {
@@ -237,5 +251,21 @@
   .header nav {
     gap: 0 0.6rem;
     font-size: 0.66rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .landing {
+    --running-header: 5.5rem;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+  }
+
+  .header nav {
+    justify-content: space-between;
   }
 }

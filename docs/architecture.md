@@ -36,3 +36,5 @@ The platform follows an aspirant's journey from discovering entries and academie
 - Preparation owns practice, mock SSB sessions, progress, and achievements. Mentorship and institutional access can evolve as separate modules.
 
 The shared UI package owns the contemporary heritage palette and semantic tokens. See the [design foundation](design-foundation.md) for approved uses.
+
+The development-only [cinematic preview](cinematic-preview.md) owns its narrative and environment in `apps/web/features/landing/`. The preview reuses the shared WebGL boundary and keeps the root landing route independent until visual approval.

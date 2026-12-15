@@ -78,13 +78,16 @@ export function SceneView({ className }: { className: string }) {
       aria-hidden="true"
       data-cinematic-view
     >
-      <Image
-        fill
-        src="/images/landing/first-light.webp"
-        alt=""
-        preload
-        unoptimized
-      />
+      <div data-scene-poster>
+        <Image
+          fill
+          sizes="(max-width: 54rem) 100vw, 57vw"
+          src="/images/landing/first-light.webp"
+          alt=""
+          preload
+          unoptimized
+        />
+      </div>
       {seen && !lost && (
         <WebGLBoundary>
           <CinematicScene
