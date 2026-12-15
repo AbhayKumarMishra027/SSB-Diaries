@@ -4,7 +4,10 @@
   "type": "module",
   "exports": {
     ".": "./src/index.tsx",
-    "./tokens.css": "./src/tokens.css"
+    "./tokens.css": "./src/tokens.css",
+    "./foundation.css": "./src/foundation.css",
+    "./primitives": "./src/primitives.tsx",
+    "./interactive": "./src/interactive.tsx"
   },
   "scripts": {
     "lint": "eslint .",
