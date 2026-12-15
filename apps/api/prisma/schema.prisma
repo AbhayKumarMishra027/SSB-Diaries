@@ -8,3 +8,72 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum ServiceBranch {
+  ARMY
+  NAVY
+  AIR_FORCE
+
+  @@map("service_branch")
+}
+
+model Academy {
+  id               String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name             String
+  shortName        String          @map("short_name")
+  slug             String          @unique
+  location         String
+  services         ServiceBranch[]
+  establishedYear  Int?            @map("established_year")
+  shortDescription String          @map("short_description")
+  description      String
+  history          String
+  trainingOverview String          @map("training_overview")
+  officialUrl      String?         @map("official_url")
+  isPublished      Boolean         @default(false) @map("is_published")
+  displayOrder     Int             @map("display_order")
+  lastVerifiedAt   DateTime?       @map("last_verified_at") @db.Timestamptz(3)
+  createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime        @updatedAt @map("updated_at") @db.Timestamptz(3)
+  media            AcademyMedia[]
+  sources          AcademySource[]
+
+  @@index([isPublished, displayOrder, id])
+  @@index([services], type: Gin)
+  @@map("academies")
+}
+
+model AcademyMedia {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  academyId    String   @map("academy_id") @db.Uuid
+  academy      Academy  @relation(fields: [academyId], references: [id], onDelete: Restrict)
+  assetPath    String   @map("asset_path")
+  altText      String   @map("alt_text")
+  caption      String?
+  sourceUrl    String   @map("source_url")
+  attribution  String
+  license      String
+  licenseUrl   String?  @map("license_url")
+  displayOrder Int      @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([academyId, displayOrder])
+  @@map("academy_media")
+}
+
+model AcademySource {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  academyId       String   @map("academy_id") @db.Uuid
+  academy         Academy  @relation(fields: [academyId], references: [id], onDelete: Restrict)
+  title           String
+  publisher       String
+  url             String
+  supportedFields String[] @map("supported_fields")
+  lastVerifiedAt  DateTime @map("last_verified_at") @db.Timestamptz(3)
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([academyId])
+  @@map("academy_sources")
+}
