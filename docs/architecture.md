@@ -29,6 +29,12 @@ NestJS loads the ignored `apps/api/.env` file when present. Use `apps/api/.env.e
 
 `GET /api/health` is a process liveness check. `GET /api/health/ready` executes `SELECT 1` and returns HTTP 503 with a generic message when the database is unavailable.
 
+### Neon branch separation
+
+The SSB Diaries Neon project has a persistent `development` branch created from `production`. Use `development` for the local API and local Prisma migrations. Production deployment credentials belong in the production environment.
+
+Pin the repository's ignored Neon CLI context with `neon checkout development --no-env-pull`. In the ignored `apps/api/.env`, use the pooled and direct connection settings from the same `development` branch. The CLI context and the API environment are separate. Before applying a migration, confirm the CLI branch and the direct endpoint used by Prisma both identify `development`.
+
 - `corepack pnpm --filter @ssb-diaries/api prisma:validate` validates the schema without contacting Neon.
 - `corepack pnpm --filter @ssb-diaries/api exec prisma generate` regenerates the ignored client under `apps/api/src/generated/prisma/`. API development, build, and type-check commands generate it automatically.
 - `corepack pnpm --filter @ssb-diaries/api dev` starts the API. With the API running on the default port, `curl http://localhost:4000/api/health/ready` checks the configured database.
