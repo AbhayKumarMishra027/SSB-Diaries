@@ -8,4 +8,5 @@ coverage/
 *.log
 .env*
 !.env.example
+/.neon
 /apps/web/next-env.d.ts

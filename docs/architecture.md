@@ -14,6 +14,10 @@ SSB Diaries uses a pnpm workspace and Turborepo. Next.js renders the frontend. N
 
 Workspace imports use the `@ssb-diaries` namespace. The API uses the shared health contract at compile time. Next.js transpiles the shared UI source. The API uses Nest's standard HTTP error responses and validates startup configuration.
 
+## API database configuration
+
+NestJS loads its local environment from `apps/api/.env`. Use `apps/api/.env.example` as the template and set `DATABASE_URL` to the pooled PostgreSQL connection from the project's Neon Console. Keep the URL in the API environment and use the existing PostgreSQL and Prisma direction for persistence. The API's health endpoint can run without database credentials while the persistence layer is pending.
+
 ## Folder conventions
 
 - `apps/web/app/` contains Next.js routes, layouts, loading states, and error boundaries. Route modules pass configuration into components owned by the feature.
