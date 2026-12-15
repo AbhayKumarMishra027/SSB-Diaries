@@ -55,6 +55,14 @@ The migration `20261215093311_create_academy_schema` creates the academy schema 
 - Review the SQL and test deployment on an isolated branch before running `corepack pnpm --filter @ssb-diaries/api exec prisma migrate deploy` against the intended target.
 - Verify with `corepack pnpm --filter @ssb-diaries/api exec prisma migrate status` and `corepack pnpm --filter @ssb-diaries/api exec prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code`. These commands use the direct connection. CI builds and tests just generate the client locally.
 
+### Verified academy seed
+
+Run `corepack pnpm --filter @ssb-diaries/api seed:academies` after applying the academy migration on `development`. Prisma 7 runs the seed explicitly. The seed checks that both local URLs identify the same database and verifies the development branch ID through PostgreSQL before writing. It matches academies by slug and source and media records by stable UUIDs, then applies changes in one serializable transaction. An identical rerun leaves rows and timestamps intact. CI tests mock the database.
+
+The editorial dataset in `apps/api/prisma/academy-data.ts` records the publisher, URL, supported fields, and review date for each source. Record the date of actual verification when reviewing a source, and publish only when the sources cover all supplied editorial fields. The NDA entry distinguishes the Joint Services Wing in 1949 from the Khadakwasla inauguration in 1955 and leaves the establishment year unset. The INA entry uses the predecessor academy’s 1969 founding year and records the Ezhimala inauguration separately. Leave unconfirmed academy website URLs unset.
+
+Verify the depicted subject and reuse terms before associating an image with an academy. Keep the source, credit, licence, and modifications with the asset metadata, and describe the image in the alt text. NDA and IMA use the verified local assets in the [photography manifest](authentic-defence-photography.md). AFA, OTA Chennai, and INA have text-only seed records until academy-specific images are verified.
+
 ## Folder conventions
 
 - `apps/web/app/` contains Next.js routes, layouts, loading states, and error boundaries. Route modules pass configuration into components owned by the feature.
