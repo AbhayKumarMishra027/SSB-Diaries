@@ -1,0 +1,364 @@
+.preview {
+  --display: "Cormorant Garamond Variable", Georgia, serif;
+  --interface: "Inter Variable", system-ui, sans-serif;
+  --signature: #cfac78;
+  --night: #242922;
+  --muted: #eee2ce;
+  color: var(--text-inverse);
+  background: var(--night);
+  font-family: var(--interface);
+}
+
+.header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  min-height: 4.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid rgb(232 222 196 / 22%);
+  background: #252a23;
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3.2vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.wordmark i {
+  color: var(--signature);
+  font-weight: 600;
+}
+
+.compare {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--muted);
+  font-size: 0.77rem;
+}
+
+.compare:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.skip {
+  position: fixed;
+  z-index: 5;
+  top: 0.75rem;
+  left: var(--gutter);
+  transform: translateY(-200%);
+  padding: 0.75rem 1rem;
+  background: var(--night);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  min-height: clamp(36rem, calc(100svh - 10.5rem), 64rem);
+  overflow: clip;
+}
+
+.scene,
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.scene {
+  background: linear-gradient(#a8b2af, #d4b289 58%, #55594d 59%, #30352c);
+}
+
+.scene [data-poster] {
+  position: absolute;
+  inset: 0;
+}
+
+.scene img {
+  object-fit: cover;
+  object-position: 58% center;
+}
+
+.scene canvas {
+  opacity: 0;
+  transition: opacity var(--motion-standard) var(--ease-standard);
+}
+
+.scene canvas[data-rendered="true"] {
+  opacity: 1;
+}
+
+.scrim {
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgb(26 31 26 / 82%), transparent 24%),
+    linear-gradient(
+      90deg,
+      rgb(24 30 25 / 96%) 1%,
+      rgb(25 31 26 / 85%) 29%,
+      rgb(27 35 28 / 38%) 47%,
+      transparent 68%
+    );
+}
+
+.copy {
+  pointer-events: none;
+  position: relative;
+  max-width: 52rem;
+  padding: 4.5rem var(--gutter) 5.4rem;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  color: var(--signature);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.kicker::before {
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.title {
+  margin-block: 1.25rem 1.45rem;
+  color: #fff8eb;
+  font-family: var(--display);
+  font-size: clamp(4rem, 7.35vw, 8.5rem);
+  font-weight: 600;
+  line-height: 0.81;
+  letter-spacing: -0.062em;
+}
+
+.title em {
+  display: block;
+  color: #f0d1a2;
+  font-weight: 550;
+}
+
+.lede {
+  max-width: 35ch;
+  font-size: var(--type-body);
+  line-height: 1.67;
+  color: #fff4e1;
+}
+
+.copy .explore {
+  pointer-events: auto;
+  margin-top: 1.55rem;
+  color: #242922;
+  border-color: #e6d3b3;
+  background: #e6d3b3;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.copy .explore:hover {
+  background: #fff3db;
+}
+
+.caption {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 1.65rem;
+  max-width: 26rem;
+  pointer-events: none;
+  text-align: right;
+  color: #fff5e3;
+}
+
+.caption span {
+  font-family: var(--display);
+  font-size: 1.8rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.caption p {
+  margin-top: 0.28rem;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.serviceStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-inline: var(--gutter);
+  border-block: 1px solid #57594b;
+  background: #252a23;
+}
+
+.serviceStrip button {
+  --service: #869980;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.65rem;
+  row-gap: 0.15rem;
+  min-height: 5.25rem;
+  padding: 0.9rem clamp(0.6rem, 2vw, 1.55rem);
+  border-inline-start: 1px solid #57594b;
+  cursor: pointer;
+  text-align: start;
+  transition: background var(--motion-fast) var(--ease-standard);
+}
+
+.serviceStrip button:last-child {
+  border-inline-end: 1px solid #57594b;
+}
+
+.serviceStrip button[data-view="air"] {
+  --service: #a3c2d4;
+}
+.serviceStrip button[data-view="navy"] {
+  --service: #91a9d0;
+}
+
+.serviceStrip button:hover,
+.serviceStrip button[aria-pressed="true"] {
+  background: #3c4136;
+}
+
+.serviceStrip button[aria-pressed="true"] {
+  box-shadow: inset 0 2px var(--service);
+}
+
+.swatch {
+  grid-row: 1;
+  width: 0.53rem;
+  aspect-ratio: 1;
+  background: var(--service);
+  transform: rotate(45deg);
+}
+
+.serviceName {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 2.5vw, 2.25rem);
+  line-height: 1;
+  font-weight: 700;
+}
+
+.servicePlace {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  color: var(--muted);
+  font-size: 0.71rem;
+}
+
+.arrow {
+  grid-column: 3;
+  grid-row: 1;
+  color: var(--service);
+}
+
+.footer {
+  padding: 1rem var(--gutter);
+  color: #e3d9c7;
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 58rem) {
+  .hero {
+    min-height: 0;
+    padding-top: clamp(14rem, 44svh, 27rem);
+    background: var(--night);
+  }
+
+  .scene {
+    bottom: auto;
+    height: clamp(17rem, 53svh, 31rem);
+  }
+
+  .scrim {
+    background: linear-gradient(
+      0deg,
+      var(--night) 0%,
+      var(--night) 30%,
+      rgb(36 41 34 / 93%) 43%,
+      transparent 72%
+    );
+  }
+
+  .copy {
+    padding-block: 0 1.6rem;
+  }
+
+  .title {
+    font-size: clamp(3.5rem, 11vw, 6.5rem);
+  }
+
+  .caption {
+    position: static;
+    padding: 0 var(--gutter) 1.25rem;
+    text-align: left;
+  }
+
+  .caption span {
+    font-size: 1.5rem;
+  }
+
+  .serviceStrip {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
+}
+
+@media (max-width: 37rem) {
+  .header {
+    min-height: 3.8rem;
+  }
+  .compare {
+    font-size: 0.67rem;
+  }
+  .serviceStrip {
+    padding-inline: 0;
+  }
+  .serviceStrip button {
+    column-gap: 0.42rem;
+    min-height: 4.45rem;
+  }
+  .servicePlace,
+  .arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 22rem) {
+  .title {
+    font-size: 3.05rem;
+  }
+  .serviceStrip button {
+    padding-inline: 0.45rem;
+  }
+  .serviceName {
+    font-size: 1.23rem;
+  }
+}
