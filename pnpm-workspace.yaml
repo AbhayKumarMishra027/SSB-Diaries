@@ -1,6 +1,9 @@
 packages:
   - apps/*
   - packages/*
+overrides:
+  "@prisma/config@7.10.1>effect": "3.22.1"
+  "@nestjs/cli@12.0.15>minimatch": "11.0.13"
 onlyBuiltDependencies:
   - "@nestjs/core"
   - esbuild
