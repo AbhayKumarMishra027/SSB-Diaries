@@ -16,7 +16,23 @@ Workspace imports use the `@ssb-diaries` namespace. The API uses the shared heal
 
 ## API database configuration
 
-NestJS loads its local environment from `apps/api/.env`. Use `apps/api/.env.example` as the template and set `DATABASE_URL` to the pooled PostgreSQL connection from the project's Neon Console. Keep the URL in the API environment and use the existing PostgreSQL and Prisma direction for persistence. The API's health endpoint can run without database credentials while the persistence layer is pending.
+NestJS loads the ignored `apps/api/.env` file when present. Use `apps/api/.env.example` as a template. Exported environment variables also work and take precedence over the file. Startup validates `PORT`, `WEB_ORIGIN`, and the required pooled database URL before opening the HTTP listener.
+
+| Variable       | Purpose                                                                |
+| -------------- | ---------------------------------------------------------------------- |
+| `DATABASE_URL` | Pooled Neon PostgreSQL connection for API traffic                      |
+| `DIRECT_URL`   | Direct Neon PostgreSQL connection for Prisma CLI operations using a DB |
+| `PORT`         | HTTP port, default `4000`                                              |
+| `WEB_ORIGIN`   | Allowed HTTP(S) origin for CORS, default `http://localhost:3000`       |
+
+`apps/api/src/config/` owns environment validation. `apps/api/src/database/` owns the shared NestJS `DatabaseModule` and its single Prisma client. The client uses the PostgreSQL driver adapter and opens pooled connections on demand with TLS certificate verification. Nest closes the pool when the application shuts down. Domain services can inject `PrismaService` when they need persistence.
+
+`GET /api/health` is a process liveness check. `GET /api/health/ready` executes `SELECT 1` and returns HTTP 503 with a generic message when the database is unavailable. The Prisma schema currently defines the provider and client generator. There are no application models or migrations in this milestone.
+
+- `corepack pnpm --filter @ssb-diaries/api prisma:validate` validates the schema without contacting Neon.
+- `corepack pnpm --filter @ssb-diaries/api exec prisma generate` regenerates the ignored client under `apps/api/src/generated/prisma/`. API development, build, and type-check commands generate it automatically.
+- `corepack pnpm --filter @ssb-diaries/api dev` starts the API. With the API running on the default port, `curl http://localhost:4000/api/health/ready` checks the configured database.
+- `corepack pnpm test` builds and runs the test suite. Readiness tests mock the Prisma query and CI uses no Neon credentials.
 
 ## Folder conventions
 
