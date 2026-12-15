@@ -27,12 +27,27 @@ NestJS loads the ignored `apps/api/.env` file when present. Use `apps/api/.env.e
 
 `apps/api/src/config/` owns environment validation. `apps/api/src/database/` owns the shared NestJS `DatabaseModule` and its single Prisma client. The client uses the PostgreSQL driver adapter and opens pooled connections on demand with TLS certificate verification. Nest closes the pool when the application shuts down. Domain services can inject `PrismaService` when they need persistence.
 
-`GET /api/health` is a process liveness check. `GET /api/health/ready` executes `SELECT 1` and returns HTTP 503 with a generic message when the database is unavailable. The Prisma schema currently defines the provider and client generator. There are no application models or migrations in this milestone.
+`GET /api/health` is a process liveness check. `GET /api/health/ready` executes `SELECT 1` and returns HTTP 503 with a generic message when the database is unavailable.
 
 - `corepack pnpm --filter @ssb-diaries/api prisma:validate` validates the schema without contacting Neon.
 - `corepack pnpm --filter @ssb-diaries/api exec prisma generate` regenerates the ignored client under `apps/api/src/generated/prisma/`. API development, build, and type-check commands generate it automatically.
 - `corepack pnpm --filter @ssb-diaries/api dev` starts the API. With the API running on the default port, `curl http://localhost:4000/api/health/ready` checks the configured database.
 - `corepack pnpm test` builds and runs the test suite. Readiness tests mock the Prisma query and CI uses no Neon credentials.
+
+### Academy schema
+
+`Academy` owns many `AcademyMedia` and `AcademySource` records. PostgreSQL generates UUID primary keys, and both child tables require an academy foreign key. The foreign keys restrict deletion while child records exist. Prisma uses camelCase and maps PostgreSQL identifiers to snake_case.
+
+Academies default to unpublished, use unique slugs, and support multiple branches through a required array of `ARMY`, `NAVY`, and `AIR_FORCE` values. The GIN index supports branch-membership queries. The publication and display-order index includes the ID for stable ordering. Media records store asset references and attribution metadata. Source records store provenance and a required text array of supported field names. Child indexes support lookup by academy and ordered media retrieval. Verification and audit timestamps use timezone-aware PostgreSQL columns with millisecond precision.
+
+### Academy migrations
+
+The migration `20261215093311_create_academy_schema` creates the academy schema in one transaction. The SQL also sets `NOT NULL` on both list columns to enforce the required Prisma lists in PostgreSQL.
+
+- Inspect migration history and compare the target with its expected schema before applying changes. Confirm `DIRECT_URL` points to the intended Neon branch.
+- Generate the first migration with `corepack pnpm --filter @ssb-diaries/api exec prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script`. For later migrations, use the previous schema or migration history as the starting point. Use an isolated development environment and a separate shadow database when Prisma needs to replay migration history.
+- Review the SQL and test deployment on an isolated branch before running `corepack pnpm --filter @ssb-diaries/api exec prisma migrate deploy` against the intended target.
+- Verify with `corepack pnpm --filter @ssb-diaries/api exec prisma migrate status` and `corepack pnpm --filter @ssb-diaries/api exec prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code`. These commands use the direct connection. CI builds and tests just generate the client locally.
 
 ## Folder conventions
 
