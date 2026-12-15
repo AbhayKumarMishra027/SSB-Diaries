@@ -12,6 +12,20 @@
   scroll-margin-top: calc(var(--running-header) + 0.75rem);
 }
 
+.skip {
+  position: fixed;
+  z-index: 6;
+  top: 0.75rem;
+  left: var(--gutter);
+  transform: translateY(-200%);
+  padding: 0.7rem 1rem;
+  background: var(--paper);
+}
+
+.skip:focus {
+  transform: none;
+}
+
 .header {
   position: sticky;
   top: 0;
@@ -125,6 +139,23 @@
   font-weight: 650;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+}
+
+.secondary,
+.footer a {
+  display: inline-grid;
+  min-height: 44px;
+  align-items: center;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.27em;
+}
+
 .view {
   position: sticky;
   top: var(--running-header);
@@ -163,11 +194,12 @@
 @media (max-width: 54rem) {
   .landing {
     --running-header: 4rem;
+    --stage-mobile: clamp(13rem, 34svh, 24rem);
   }
 
   .opening {
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
   }
 
   .openingBody {
@@ -175,10 +207,16 @@
   }
 
   .view {
-    position: relative;
-    top: 0;
+    order: -1;
+    z-index: 2;
     width: 100%;
-    height: clamp(15rem, 41svh, 28rem);
+    height: var(--stage-mobile);
+  }
+
+  .openingBody > section[id] {
+    scroll-margin-top: calc(
+      var(--running-header) + var(--stage-mobile) + 0.75rem
+    );
   }
 
   .hero {

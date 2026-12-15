@@ -37,18 +37,57 @@ export function CinematicCamera({
     }
 
     gsap.registerPlugin(ScrollTrigger);
+    const beats = [
+      ["land", 0.22],
+      ["sky", 0.67],
+      ["sea", 1],
+    ] as const;
+    let stops: { at: number; view: number }[] = [];
+    function update(self: ScrollTrigger) {
+      const position = self.scroll();
+      let previous = { at: self.start, view: 0 };
+      let progress = self.progress;
+      for (const stop of stops) {
+        if (position <= stop.at) {
+          const distance = Math.max(1, stop.at - previous.at);
+          const mix = MathUtils.clamp(
+            (position - previous.at) / distance,
+            0,
+            1,
+          );
+          progress = MathUtils.lerp(previous.view, stop.view, mix);
+          break;
+        }
+        previous = stop;
+        progress = stop.view;
+      }
+      target.current.progress = progress;
+      regress();
+      invalidate();
+    }
+
     const scroll = ScrollTrigger.create({
       trigger: story,
-      start: "top top+=75",
-      end: "bottom bottom",
-      onUpdate({ progress }) {
-        target.current.progress = progress;
-        regress();
-        invalidate();
+      start: "top top",
+      end: () =>
+        `bottom top+=${element.offsetHeight + (parseFloat(getComputedStyle(element).top) || 0)}`,
+      onRefresh(self) {
+        const currentScroll = self.scroll();
+        const stageCenter =
+          (parseFloat(getComputedStyle(element).top) || 0) +
+          element.offsetHeight / 2;
+        stops = beats.flatMap(([beat, view]) => {
+          const section = story.querySelector(`[data-scene-beat="${beat}"]`);
+          if (!section) return [];
+          const bounds = section.getBoundingClientRect();
+          const at =
+            bounds.top + currentScroll + bounds.height / 2 - stageCenter;
+          return [{ at: Math.min(at, self.end), view }];
+        });
+        update(self);
       },
+      onUpdate: update,
     });
-    target.current.progress = scroll.progress;
-    invalidate();
 
     function pointer(event: PointerEvent) {
       if (!element || event.pointerType !== "mouse") return;
